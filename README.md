@@ -4,7 +4,7 @@
 
 | 模块 | 能力 |
 |---|---|
-| 晨间补水台账 | 导入 UTF-8 CSV，校验日期连续性与实测、留出、待预测区段，保存输入快照 |
+| 晨间补水台账 | 导入 UTF-8 CSV，校验日期连续性与实测、留出、待预测区段，保存输入快照；按日期补交抄表更正 |
 | 季节平滑配置 | 设置水平、趋势、季节系数与早班备水上限，异步执行预测和滚动回测 |
 | 七日备水交班单 | 查看点预测、整升需求、备水差额、误差与起点明细，复核通过后导出 CSV |
 | 早班交班复核 | 记录签核决定和意见，保留运行审计 |
@@ -34,6 +34,8 @@ docker compose exec -T backend python -m scripts.seed_demo
 | `GET /api/spec` | 查看列名、参数范围和模块说明 |
 | `POST /api/datasets` | 提交 `name` 和完整的 `csv` 文本，得到 `id` 和快照摘要 |
 | `GET /api/datasets/{id}` | 检查日期、区段和实测补水量，可用 `offset` 与 `limit` 分页 |
+| `POST /api/datasets/{id}/corrections` | 提交补交更正 `changes`（日期、补水量、备注）与整单 `note`，受影响结果重新排队 |
+| `GET /api/datasets/{id}/corrections` | 按版本查看更正记录 |
 | `POST /api/runs` | 提交 `dataset_id`、`label` 和 `settings`，空参数对象采用默认配置 |
 | `GET /api/runs/{id}` | 等待 `completed`，查看 `result` 的交班单、回测及拟合截点 |
 | `POST /api/runs/{id}/review` | 复核负责人提交 `decision` 和 `note`，批准值为 `approved` |

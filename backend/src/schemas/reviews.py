@@ -11,4 +11,5 @@ class ReviewCreate(BaseModel):
 
 class ReviewInfo(ReviewCreate):
     run_id: int
+    result_revision: int | None
     created_at: str

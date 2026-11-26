@@ -7,8 +7,8 @@ from src.utils.csv_files import write_rows
 
 def report_detail(session, run_id, actor):
     run, review = get_run(session, run_id, actor)
-    return {**run_info(run, review), 'result': run.result, 'error': run.error,
-            'review': review_info(review) if review else None}
+    return {**run_info(session, run, review), 'result': run.result, 'error': run.error,
+            'stats': run.stats, 'review': review_info(review) if review else None}
 
 
 def report_csv(session, run_id, key, actor):

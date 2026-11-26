@@ -18,3 +18,7 @@ class RunInfo(BaseModel):
     status: RunStatus
     settings: dict
     decision: str | None
+    result_revision: int | None
+    dataset_revision: int
+    current: bool
+    recalculating: bool

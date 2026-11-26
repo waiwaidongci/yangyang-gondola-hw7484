@@ -14,5 +14,11 @@ class Run(Base):
     created_at: Mapped[str] = mapped_column(String(32))
     status: Mapped[str] = mapped_column(String(16), index=True)
     settings: Mapped[dict] = mapped_column(JSON)
+    # `result` is the one complete worksheet currently visible to readers. It is
+    # replaced in a single transaction only after every origin has been scored.
     result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    result_revision: Mapped[int | None] = mapped_column(nullable=True)
+    # Latched by corrections; a worker may only publish work for this revision.
+    target_revision: Mapped[int | None] = mapped_column(nullable=True)
+    stats: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     error: Mapped[str | None] = mapped_column(Text)
